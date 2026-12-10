@@ -1,4 +1,4 @@
-# Nazare Wave Alert
+# ![Nazaré Wave Alert](docs/header.webp)
 
 An n8n automation that tells you when giant waves are forecast at Nazaré, Portugal. It checks the swell forecast every morning and sends you one Telegram message if the conditions look right for giant waves. The rest of the time it stays silent.
 
@@ -38,7 +38,7 @@ These numbers are an estimate based on public descriptions of how the Nazaré ca
 - n8n 2.x with Data Tables.
 - A Telegram account and a bot made with BotFather.
 - Nothing for the forecast. Open-Meteo needs no key for non-commercial use. Credit Open-Meteo wherever you share the data.
-- Optional: an error workflow, such as `Utility - Notify Error` from [living-portfolio](https://github.com/Prolegomeno/living-portfolio).
+- Optional: an error workflow, such as `Utility - Notify Error` from [living-portfolio](https://github.com/MiguelHervas/living-portfolio).
 
 ## Setup
 
@@ -60,6 +60,10 @@ These numbers are an estimate based on public descriptions of how the Nazaré ca
 - **Keep the longitude negative.** Nazaré is west of Greenwich. A positive longitude lands in the Mediterranean, where the rule never fires and the workflow stays silent.
 - **Time zone.** The hours in the message follow the `timezone` query parameter (`Europe/Madrid`). Change it in **Get Swell Forecast**.
 - **Credit.** Forecast data from Open-Meteo.
+
+## About
+
+Built by [Miguel Hervás](https://github.com/MiguelHervas). The longer story, with a diagram, is [on my website](https://miguelhervas.es/automations/nazare-wave-alert/).
 
 ## Licence
 
