@@ -92,10 +92,8 @@
       ],
       "id": "e6f6dc1a-c63b-4cf4-8565-437a25be3605",
       "name": "Send Wave Alert",
-      "webhookId": "a0fba968-c424-4c9c-a7be-d16858c7610b",
       "credentials": {
         "telegramApi": {
-          "id": "Mys2nlEfvAuEsuRK",
           "name": "Telegram - Nazare Wave Alert"
         }
       }
@@ -105,10 +103,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "vupTjgQT37Uo7vuv",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "TelegramIds",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/vupTjgQT37Uo7vuv"
+          "cachedResultName": "TelegramIds"
         },
         "filters": {
           "conditions": [
@@ -240,7 +237,6 @@
       "name": "Sticky Note"
     }
   ],
-  "pinData": {},
   "connections": {
     "Start Manually": {
       "main": [
@@ -336,19 +332,11 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "executionTimeout": -1,
-    "availableInMCP": false,
-    "redactCallerExecutions": true
-  },
-  "meta": {
-    "templateCredsSetupCompleted": true
-  },
-  "nodeGroups": [],
-  "tags": []
+    "availableInMCP": true
+  }
 }

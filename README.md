@@ -38,7 +38,7 @@ These numbers are an estimate based on public descriptions of how the Nazaré ca
 - n8n 2.x with Data Tables.
 - A Telegram account and a bot made with BotFather.
 - Nothing for the forecast. Open-Meteo needs no key for non-commercial use. Credit Open-Meteo wherever you share the data.
-- Optional: an error workflow, such as `Utility - Notify Error` from [living-portfolio](https://github.com/MiguelHervas/living-portfolio).
+- A Gmail credential, only if you use the included error workflow.
 
 ## Setup
 
@@ -46,11 +46,11 @@ These numbers are an estimate based on public descriptions of how the Nazaré ca
 2. In n8n, create a Telegram credential and paste the token there.
 3. Send your new bot any message. A bot cannot write to you first.
 4. Find your chat number. Open `https://api.telegram.org/botTOKEN/getUpdates` in a private browser window, replacing `TOKEN` with your bot token. The number is the `id` inside `chat`. Close the window afterwards.
-5. Create a Data Table with two text columns, `name` and `value`. Add one row: `name` = `telegram_Id`, `value` = your chat number.
-6. Import `workflows/nazare-wave-alert.json`.
+5. Create a Data Table with two text columns, `name` and `value` (see `data-tables/telegramids.json`). Add one row: `name` = `telegram_Id`, `value` = your chat number.
+6. Import both files from `workflows/`.
 7. Open **Get Telegram Chat Id** and choose your table. Open **Send Wave Alert** and choose your credential.
 8. Test it. Pin `docs/test-forecast.json` as the output of **Get Swell Forecast** and run **Start Manually**. You should get one message about the hour `2026-11-20T05:00`. Then remove the pin.
-9. Optional: in the workflow settings, choose your error workflow and your time zone.
+9. Optional: in **Utility - Notify Error**, replace `YOUR_EMAIL_ADDRESS`, choose your Gmail credential and publish it. Then choose it as the error workflow in the settings of Nazare Wave Alert, and set your time zone there.
 10. Publish the workflow. n8n 2.x runs the published version, so publish again after every edit.
 
 ## Good to know
@@ -60,6 +60,19 @@ These numbers are an estimate based on public descriptions of how the Nazaré ca
 - **Keep the longitude negative.** Nazaré is west of Greenwich. A positive longitude lands in the Mediterranean, where the rule never fires and the workflow stays silent.
 - **Time zone.** The hours in the message follow the `timezone` query parameter (`Europe/Madrid`). Change it in **Get Swell Forecast**.
 - **Credit.** Forecast data from Open-Meteo.
+
+## About the files in this repository
+
+| File | What it is |
+|------|------------|
+| `workflows/nazare-wave-alert.json` | The alert itself. |
+| `workflows/utility-notify-error.json` | Emails me when a workflow fails. |
+| `data-tables/telegramids.json` | Column definitions of the table that holds the chat number. No rows. |
+| `docs/test-forecast.json` | Invented forecast data for testing. |
+
+`workflows/` and `data-tables/` are exported from the published versions on the running n8n instance, which is the source of truth. Identifiers, pinned data and personal values are removed. Settings are the ones the workflows have now. Change the workflows in n8n, not in these files.
+
+The sticky note says failures arrive by email and Telegram. The exported error workflow only emails.
 
 ## About
 
